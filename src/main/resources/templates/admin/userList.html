@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+<title>관리자 페이지</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    margin:40px;
+}
+
+table{
+    border-collapse: collapse;
+    width:100%;
+}
+
+th,td{
+    border:1px solid #ccc;
+    padding:10px;
+}
+
+button{
+    padding:6px 12px;
+}
+
+.admin-box{
+    margin-bottom:30px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>관리자 페이지</h2>
+
+
+<div class="admin-box">
+
+<h3>채팅방 관리</h3>
+
+<button onclick="clearRooms()">채팅방 전체 삭제</button>
+
+</div>
+
+
+<h3>사용자 목록</h3>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Username</th>
+<th>Nickname</th>
+<th>승인상태</th>
+<th>관리</th>
+</tr>
+
+<tr th:each="user : ${users}">
+
+<td th:text="${user.id}"></td>
+<td th:text="${user.username}"></td>
+<td th:text="${user.nickname}"></td>
+
+<td>
+<span th:if="${user.enabled}">승인</span>
+<span th:unless="${user.enabled}">대기</span>
+</td>
+
+<td>
+
+<form th:if="${!user.enabled}"
+      th:action="@{/admin/approve/{id}(id=${user.id})}"
+      method="post">
+
+<button type="submit">
+승인
+</button>
+
+</form>
+
+</td>
+
+</tr>
+
+</table>
+
+
+<script>
+
+function clearRooms(){
+
+    if(!confirm("모든 채팅방을 삭제하시겠습니까?")){
+        return;
+    }
+
+    fetch("/admin/rooms/clear",{
+        method:"POST"
+    })
+    .then(res=>res.text())
+    .then(data=>{
+        alert(data);
+        location.reload();
+    });
+
+}
+
+</script>
+
+
+</body>
+</html>

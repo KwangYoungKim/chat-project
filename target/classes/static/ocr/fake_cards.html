@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>가짜 신분증 테스트용 이미지</title>
+  <style>
+    body {
+      background-color: #e0e5ec;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+      font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+      gap: 40px;
+    }
+    .info-text {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+    
+    /* 공통 카드 스타일 */
+    .card {
+      width: 500px;
+      height: 315px;
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+      position: relative;
+      overflow: hidden;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+    }
+
+    /* 프로필 사진 공통 */
+    .photo {
+      position: absolute;
+      width: 110px;
+      height: 140px;
+      background-color: #ddd;
+      border: 1px solid #999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #777;
+      font-size: 14px;
+    }
+
+    /* 주민등록증 스타일 */
+    .jumin-card {
+      background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+      padding: 25px 30px;
+    }
+    .jumin-title {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 15px;
+      color: #1a365d;
+      margin-bottom: 30px;
+      margin-left: 15px; /* 보정 */
+    }
+    .jumin-card .photo {
+      left: 30px;
+      top: 80px;
+    }
+    .jumin-info {
+      position: absolute;
+      left: 160px;
+      top: 85px;
+      color: #2d3748;
+    }
+    .jumin-name {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    .jumin-id {
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+    .jumin-address {
+      font-size: 14px;
+      line-height: 1.5;
+      width: 300px;
+    }
+    .jumin-issue-date {
+      position: absolute;
+      bottom: 60px;
+      width: 100%;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      left: 0;
+    }
+    .jumin-issuer {
+      position: absolute;
+      bottom: 25px;
+      width: 100%;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 5px;
+      left: 0;
+    }
+
+    /* 운전면허증 스타일 */
+    .license-card {
+      background: linear-gradient(135deg, #f0fff4 0%, #c6f6d5 100%);
+      padding: 20px 25px;
+    }
+    .license-title {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 8px;
+      color: #22543d;
+      margin-bottom: 5px;
+    }
+    .license-number {
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+      color: #276749;
+    }
+    .license-card .photo {
+      right: 25px; /* 운전면허증은 우측 (예전양식) 또는 좌측 (신형). 신형기준 좌측이 흔하나 템플릿 다양성 위해 좌측배치 */
+      left: 25px;
+      top: 90px;
+    }
+    .license-info {
+      position: absolute;
+      left: 150px;
+      top: 90px;
+      color: #1a202c;
+    }
+    .license-name {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    .license-id {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+    .license-address {
+      font-size: 13px;
+      line-height: 1.4;
+      width: 310px;
+      margin-bottom: 10px;
+    }
+    .license-condition {
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .license-issue-date {
+      position: absolute;
+      bottom: 55px;
+      right: 25px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    .license-issuer {
+      position: absolute;
+      bottom: 20px;
+      right: 25px;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+    
+    .holo {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,215,0,0.4) 50%, rgba(255,255,255,0) 100%);
+      top: 15px;
+      left: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="info-text">
+    <h2>📸 테스트용 가짜 신분증 이미지</h2>
+    <p>아래 이미지를 모니터에 띄워두고, 스마트폰의 OCR 스캐너 앱으로 <b>모니터 화면을 직접 촬영</b>하여 테스트해 보세요!</p>
+  </div>
+
+  <!-- 가짜 주민등록증 -->
+  <div class="card jumin-card">
+    <div class="holo"></div>
+    <div class="jumin-title">주민등록증</div>
+    <div class="photo">사진 (증명)</div>
+    <div class="jumin-info">
+      <div class="jumin-name">홍 길 동 (洪吉童)</div>
+      <div class="jumin-id">900101-1234567</div>
+      <div class="jumin-address">서울특별시 강남구 테헤란로 123<br>스마트빌딩 456호</div>
+    </div>
+    <div class="jumin-issue-date">2023. 01. 01</div>
+    <div class="jumin-issuer">강 남 구 청 장</div>
+  </div>
+
+  <!-- 가짜 운전면허증 -->
+  <div class="card license-card">
+    <div class="holo" style="left: auto; right: 15px;"></div>
+    <div class="license-title">자동차운전면허증</div>
+    <div class="license-number">11-12-123456-12</div>
+    <div class="photo">사진 (증명)</div>
+    <div class="license-info">
+      <div class="license-name">김 철 수</div>
+      <div class="license-id">850202-1234567</div>
+      <div class="license-address">경기도 성남시 분당구 판교역로 456<br>IT플라자 789호</div>
+      <div class="license-condition">조건: A</div>
+    </div>
+    <div class="license-issue-date">2021. 05. 15</div>
+    <div class="license-issuer">경 기 남 부 경 찰 청 장</div>
+  </div>
+
+</body>
+</html>

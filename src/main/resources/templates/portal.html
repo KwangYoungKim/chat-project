@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>메인 포털</title>
+    <style>
+        body {
+            font-family: 'Malgun Gothic', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f7f6;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        .btn {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 180px;
+            height: 180px;
+            text-decoration: none;
+            border-radius: 15px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        .btn-chat {
+            background: linear-gradient(135deg, #1abc9c, #16a085);
+        }
+        .btn-ocr {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+        .icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+        .logout-btn {
+            margin-top: 30px;
+            padding: 10px 20px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .logout-btn:hover {
+            background-color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 th:text="${nickname} + '님, 환영합니다!'">사용자님, 환영합니다!</h1>
+        <p>원하시는 서비스를 선택해 주세요.</p>
+        
+        <div class="btn-group">
+            <a href="/chat" class="btn btn-chat">
+                <span class="icon">💬</span>
+                실시간 채팅
+            </a>
+            <a href="/ocr/index.html" class="btn btn-ocr">
+                <span class="icon">📷</span>
+                스마트 OCR
+            </a>
+        </div>
+        
+        <form th:action="@{/logout}" method="post" style="display: inline-block;">
+            <button type="submit" class="logout-btn">로그아웃</button>
+        </form>
+    </div>
+</body>
+</html>

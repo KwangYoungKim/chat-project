@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>로그인</title>
+<style>
+.container {
+	width: 300px;
+	margin: 100px auto;
+	text-align: center;
+}
+
+input {
+	display: block;
+	width: 100%;
+	margin-bottom: 10px;
+	padding: 10px;
+	box-sizing: border-box;
+}
+
+button {
+	width: 100%;
+	padding: 10px;
+	background-color: #28a745;
+	color: white;
+	border: none;
+	cursor: pointer;
+}
+
+.error {
+	color: red;
+	margin-bottom: 10px;
+}
+</style>
+</head>
+<body>
+	<div class="container">
+		<h2>채팅 로그인</h2>
+		<div th:if="${param.error}" class="error">
+			<span
+				th:if="${session['SPRING_SECURITY_LAST_EXCEPTION'] != null and 
+                 session['SPRING_SECURITY_LAST_EXCEPTION'].class.simpleName == 'DisabledException'}">
+				아직 관리자 승인이 완료되지 않았습니다. 잠시만 기다려주세요. </span> <span
+				th:unless="${session['SPRING_SECURITY_LAST_EXCEPTION'] != null and 
+                     session['SPRING_SECURITY_LAST_EXCEPTION'].class.simpleName == 'DisabledException'}">
+				아이디 또는 비밀번호가 틀렸습니다. </span>
+		</div>
+
+		<form th:action="@{/login}" method="post">
+			<input type="text" name="username" placeholder="아이디" required>
+			<input type="password" name="password" placeholder="비밀번호" required>
+			<button type="submit">로그인</button>
+		</form>
+		<p>
+			<a href="/signup">계정이 없으신가요? 회원가입</a>
+		</p>
+	</div>
+
+</body>
+</html>

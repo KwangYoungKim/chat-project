@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>회원가입</title>
+    <style>
+        .container { width: 300px; margin: 50px auto; }
+        input { display: block; width: 100%; margin-bottom: 10px; padding: 8px; }
+        button { width: 100%; padding: 10px; background-color: #007bff; color: white; border: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>채팅 회원가입</h2>
+        <form action="/signup" method="post">
+            <input type="text" name="username" placeholder="아이디" required>
+            <input type="password" name="password" placeholder="비밀번호" required>
+            <input type="text" name="nickname" placeholder="닉네임" required>
+            <button type="submit">가입하기</button>
+        </form>
+        <p><a href="/login">이미 계정이 있나요? 로그인</a></p>
+    </div>
+</body>
+</html>

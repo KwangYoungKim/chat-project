@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Smart OCR Scanner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header style="position: relative;">
+        <button id="goHomeBtn" class="secondary-btn" style="position: absolute; top: 0; right: 0; padding: 0.5rem 1rem; border: none; font-size: 0.9rem;">🏠 홈으로</button>
+        <h1>Smart OCR Scanner</h1>
+        <p>신분증 또는 명함을 촬영하여 정보를 추출합니다</p>
+      </header>
+
+      <main>
+        <div id="uploadSection" class="upload-container">
+          <input type="file" id="imageInput" accept="image/*" class="visually-hidden" />
+          <button id="startCameraBtn" class="primary-btn">
+            <span class="icon">📷</span>
+            <span>스마트폰 카메라로 직접 촬영</span>
+          </button>
+          <button id="uploadBtn" class="secondary-btn" style="margin-top: 0.5rem;">
+            <span class="icon">📁</span>
+            <span>갤러리에서 사진 선택</span>
+          </button>
+          <button id="viewDbBtn" class="secondary-btn" style="margin-top: 0.5rem;">
+            <span class="icon">📂</span>
+            <span>저장된 데이터 보기</span>
+          </button>
+          <p class="hint">선명하게 촬영할수록 인식률이 올라갑니다.</p>
+        </div>
+
+        <div id="cameraSection" class="camera-container hidden">
+          <div class="video-wrapper">
+            <video id="cameraFeed" autoplay playsinline></video>
+            <div class="guide-overlay">
+              <div class="guide-cutout"></div>
+              <div class="guide-text">가이드라인에 신분증/명함을 맞춰주세요</div>
+            </div>
+          </div>
+          <div class="camera-controls">
+            <button id="closeCameraBtn" class="close-btn">취소</button>
+            <button id="captureBtn" class="capture-btn">
+              <div class="shutter-inner"></div>
+            </button>
+            <div style="width: 40px;"></div> <!-- 스페이서 -->
+          </div>
+        </div>
+
+        <div id="previewContainer" class="preview-container hidden">
+          <div class="image-wrapper">
+            <img id="imagePreview" src="" alt="Selected Image" />
+          </div>
+          <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="spinner"></div>
+            <p id="loadingText">이미지 분석 중...</p>
+          </div>
+        </div>
+
+        <div id="resultContainer" class="result-container hidden">
+          <h2>추출된 정보</h2>
+          <div class="result-cards" id="resultCards">
+            <!-- Results will be injected here -->
+          </div>
+          <button id="resetBtn" class="secondary-btn">다시 촬영하기</button>
+        </div>
+
+        <div id="viewDbSection" class="view-db-container hidden">
+          <h2>저장된 명함첩 <span id="dbTotalCount" style="font-size: 0.9rem; color: var(--primary-color); font-weight: normal; margin-left: 0.5rem;"></span></h2>
+          <div class="sort-controls" style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem; align-items: center;">
+            <div style="display: flex; gap: 0.5rem; flex: 1;">
+              <button id="sortByDateBtn" class="secondary-btn" style="padding: 0.5rem; font-size: 0.85rem; flex: 1;">최신순</button>
+              <button id="sortByNameBtn" class="secondary-btn" style="padding: 0.5rem; font-size: 0.85rem; flex: 1;">이름순</button>
+              <button id="sortByCompanyBtn" class="secondary-btn" style="padding: 0.5rem; font-size: 0.85rem; flex: 1;">회사순</button>
+            </div>
+            <div style="display: flex; gap: 0.2rem;">
+              <button id="viewCardBtn" class="view-toggle-btn active" title="카드형 보기">💳</button>
+              <button id="viewListBtn" class="view-toggle-btn" title="리스트형 보기">📄</button>
+            </div>
+          </div>
+          <input type="text" id="searchInput" class="search-input" placeholder="이름, 회사명, 직위 등으로 검색..." />
+          <div class="db-cards" id="dbCards">
+            <!-- Saved data will be injected here -->
+          </div>
+          <button id="migrateDbBtn" class="primary-btn" style="margin-top: 1rem; display: none; background-color: var(--secondary-color); color: var(--text-color);">로컬 데이터를 서버로 마이그레이션</button>
+          <button id="closeDbBtn" class="secondary-btn" style="margin-top: 1rem;">닫기</button>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport"
+	content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>채팅</title>
+<style>
+:root {
+	--main-color: #1abc9c;
+	--sidebar-color: #2c3e50;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html, body {
+	margin: 0;
+	padding: 0;
+	height: 100%;
+	overflow: hidden;
+	font-family: 'Malgun Gothic', sans-serif;
+}
+
+#layout {
+	display: flex;
+	height: 100dvh;
+	width: 100%;
+	position: relative;
+	overflow: hidden;
+}
+
+#sidebar {
+	width: 280px;
+	min-width: 280px;
+	background: var(--sidebar-color);
+	color: white;
+	display: flex;
+	flex-direction: column;
+	transition: left 0.3s ease;
+	z-index: 100;
+}
+
+.upload-progress {
+	width: 120px;
+	height: 6px;
+	background: #ddd;
+	border-radius: 5px;
+	margin-top: 6px;
+	overflow: hidden;
+}
+
+.upload-bar {
+	height: 100%;
+	background: #1abc9c;
+	border-radius: 5px;
+	transition: width 0.3s ease;
+}
+
+.sidebar-section {
+	padding: 15px;
+	border-bottom: 1px solid #34495e;
+}
+
+.sidebar-scroll {
+	flex: 1;
+	overflow-y: auto;
+	min-height: 0;
+}
+
+.item {
+	padding: 12px;
+	border-radius: 5px;
+	cursor: pointer;
+	margin-bottom: 5px;
+	background: #34495e;
+	font-size: 14px;
+}
+
+.item.active {
+	background: var(--main-color);
+}
+
+.room-link span {
+	flex: 1;
+	cursor: pointer;
+}
+
+#chat-page {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	background: #f4f7f6;
+}
+
+#top-bar {
+	height: 50px;
+	min-height: 50px;
+	background: white;
+	border-bottom: 1px solid #ddd;
+	display: flex;
+	align-items: center;
+	padding: 0 15px;
+}
+
+#messageArea {
+	flex: 1;
+	overflow-y: auto;
+	padding: 15px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.message-item {
+	max-width: 72%;
+	padding: 10px 14px;
+	border-radius: 12px;
+	font-size: 14px;
+	word-break: break-word;
+	width: fit-content;
+	display: block;
+}
+
+.me {
+	align-self: flex-end;
+	background: #fef01b;
+	color: black;
+	text-align: left;
+}
+
+.me-header {
+	justify-content: flex-start;
+}
+
+.others {
+	align-self: flex-start;
+	background: white;
+	border: 1px solid #ddd;
+}
+
+.sender-name {
+	display: block;
+	font-weight: bold;
+	font-size: 0.8em;
+	margin-bottom: 3px;
+	color: #555;
+}
+
+.message-file-link {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.message-image {
+	max-width: 220px;
+	max-height: 220px;
+	border-radius: 8px;
+	display: block;
+	cursor: pointer;
+}
+
+.input-group {
+	padding: 15px;
+	background: white;
+	display: flex;
+	gap: 10px;
+	border-top: 1px solid #ddd;
+	align-items: center;
+}
+
+#message {
+	flex: 1;
+	padding: 10px;
+	border-radius: 20px;
+	border: 1px solid #ddd;
+	outline: none;
+}
+
+#fileInput {
+	display: none;
+}
+
+.file-btn {
+	background: #3498db;
+	color: white;
+	padding: 10px 12px;
+	border-radius: 8px;
+	cursor: pointer;
+	font-size: 13px;
+}
+
+#roomModal, #modalOverlay {
+	display: none;
+	position: fixed;
+}
+
+#modalOverlay {
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, 0.6);
+	z-index: 1000;
+}
+
+#roomModal {
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	background: white;
+	padding: 25px;
+	border-radius: 12px;
+	z-index: 1001;
+	width: 300px;
+	color: black;
+}
+/* Picmo 피커 위치 보정 */
+.picmo__picker {
+    position: fixed !important;
+    bottom: 80px !important; /* 입력창 높이에 맞춰 조절 */
+    right: 20px !important;
+    z-index: 9999;
+}
+button {
+	cursor: pointer;
+	border: none;
+	border-radius: 5px;
+}
+
+.btn-primary {
+	background: var(--main-color);
+	color: white;
+	padding: 8px 15px;
+}
+
+#mobile-overlay {
+	display: none;
+}
+
+.menu-btn {
+	background: none;
+	border: none;
+	font-size: 20px;
+	cursor: pointer;
+	margin-right: 10px;
+}
+
+@media ( min-width : 769px) {
+	.menu-btn {
+		display: none;
+	}
+}
+
+#pasteBtn {
+	display: none;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+.spinning {
+	animation: spin 1s linear infinite;
+}
+
+@media ( max-width : 768px) {
+	#sidebar {
+		position: fixed;
+		top: 0;
+		left: -280px;
+		height: 100dvh;
+	}
+	#sidebar.open {
+		left: 0;
+	}
+	#mobile-overlay {
+		display: none;
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background: rgba(0, 0, 0, 0.5);
+		z-index: 90;
+	}
+	#mobile-overlay.show {
+		display: block;
+	}
+	#chat-page {
+		width: 100%;
+	}
+	.input-group {
+		padding: 10px;
+	}
+	#pasteBtn {
+		display: inline-block;
+	}
+}
+
+.msg-header {
+	display: flex;
+	justify-content: space-between;
+	font-size: 11px;
+	color: #777;
+	margin-bottom: 3px;
+}
+
+.msg-time {
+	font-size: 11px;
+	color: #999;
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@joeattardi/emoji-button@3.0.3/dist/index.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.5.1/sockjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+
+<script src="/js/chat.js"></script>
+
+
+</head>
+<body>
+
+	<div id="layout">
+		<div id="sidebar">
+			<div class="sidebar-section">
+				<h4 th:text="${nickname} + '님'">사용자</h4>
+				<button class="btn-primary" style="width: 100%"
+					onclick="showModal()">+ 새 방 만들기</button>
+			</div>
+
+			<div class="sidebar-section sidebar-scroll">
+				<small>내 채팅방</small>
+				<div id="room-list">
+					<div th:each="room : ${rooms}" class="item room-link"
+						th:data-id="${room.id}" th:data-name="${room.name}"
+						style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+
+						<span th:text="${room.name}"
+							onclick="selectRoomByData(this.parentElement)">방 이름</span>
+
+						<button th:onclick="'openHistory(' + ${room.id} + ')'"
+							style="background: #16a085; color: white; padding: 4px 8px; font-size: 11px; border: none; border-radius: 4px;">
+							History</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="sidebar-section">
+				<small>상대방 초대</small>
+				<div style="display: flex; gap: 5px; margin-top: 5px;">
+					<input type="text" id="targetUsername" placeholder="아이디"
+						style="flex: 1; padding: 8px; border-radius: 4px; border: none; color: black;">
+					<button onclick="sendInvitation()"
+						style="background: #3498db; color: white; padding: 5px 10px;">초대</button>
+				</div>
+			</div>
+
+			<div class="sidebar-section">
+				<small>현재 참여자</small>
+				<ul id="participant-list"
+					style="padding-left: 15px; font-size: 12px; margin-top: 5px;"></ul>
+			</div>
+		</div>
+
+		<div id="chat-page">
+			<div id="top-bar">
+				<button class="menu-btn" onclick="toggleSidebar()">☰</button>
+				<strong id="room-title">채팅방을 선택하세요</strong>
+				<button onclick="manualReconnect(event)" title="새로고침"
+					style="margin-left: auto; background: none; border: none; font-size: 20px; cursor: pointer; padding: 5px;">
+					🔄</button>
+				<button onclick="confirmLogout()" title="로그아웃"
+					style="background: none; border: none; font-size: 20px; cursor: pointer; padding: 5px;">
+					🔐</button>
+			</div>
+			<div id="messageArea"></div>
+
+			<div class="input-group">
+				<!-- <label for="fileInput" class="file-btn">파일</label> -->
+				<input type="file" id="cameraInput" accept="image/*"
+					capture="environment" onchange="handleFileSelect(event)"
+					style="display: none;"> <input type="file" id="fileInput"
+					accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip,.hwp"
+					onchange="handleFileSelect(event)" style="display: none;">
+
+				<button type="button" onclick="openCamera()"
+					style="background: none; border: none; font-size: 20px; cursor: pointer; padding: 5px;">📷</button>
+				<button type="button" onclick="openGallery()"
+					style="background: none; border: none; font-size: 20px; cursor: pointer; padding: 5px;">📎</button>
+				<button type="button" id="emoji-trigger"
+					style="background: none; border: none; font-size: 24px; cursor: pointer; padding: 5px; line-height: 1;">
+					😀</button>
+				<input type="text" id="message" placeholder="메시지를 입력하세요...">
+				<button class="btn-primary" onclick="sendMessage()">전송</button>
+			</div>
+		</div>
+	</div>
+
+	<div id="mobile-overlay" onclick="closeSidebar()"></div>
+
+	<div id="modalOverlay" onclick="hideModal()"></div>
+	<div id="roomModal">
+		<form action="/rooms/create" method="post">
+			<h3 style="margin-top: 0;">새 채팅방 생성</h3>
+			<input type="text" name="roomName" placeholder="방 제목" required
+				style="width: 100%; padding: 10px; margin-bottom: 15px; box-sizing: border-box;">
+			<div style="display: flex; gap: 10px;">
+				<button type="submit" class="btn-primary" style="flex: 1">생성</button>
+				<button type="button" onclick="hideModal()"
+					style="flex: 1; background: #ccc;">취소</button>
+			</div>
+		</form>
+	</div>
+	<div id="uploadModal"
+		style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 20px; border-radius: 12px; z-index: 1002; width: 85%; max-width: 350px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);">
+		<h3 style="margin-top: 0; color: #333;">파일 전송</h3>
+		<div id="selectedFileInfo"
+			style="margin-bottom: 15px; font-size: 14px; color: #666; word-break: break-all;"></div>
+
+		<div id="uploadStatusArea" style="display: none; margin-bottom: 15px;">
+			<div class="status-text" id="popStatusText"
+				style="font-size: 13px; margin-bottom: 5px;">준비 중...</div>
+			<div class="upload-progress" style="width: 100%; height: 10px;">
+				<div class="upload-bar" id="popProgressBar" style="width: 0%;"></div>
+			</div>
+		</div>
+
+		<div style="display: flex; gap: 10px;" id="uploadActionBtns">
+			<button type="button" class="btn-primary" id="startUploadBtn"
+				style="flex: 1">전송하기</button>
+			<button type="button" onclick="closeUploadModal()"
+				style="flex: 1; background: #ccc; border: none; border-radius: 5px; padding: 10px;">취소</button>
+		</div>
+	</div>
+	<div id="uploadOverlay"
+		style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); z-index: 1001;"
+		onclick="closeUploadModal()"></div>
+
+	<script
+		src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.5.1/sockjs.min.js"></script>
+	<script
+		src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+
+	<script th:inline="javascript">
+		window.chatAppConfig = {
+			myNickname : /*[[${nickname}]]*/"익명",
+			myUsername : /*[[${username}]]*/"",
+			currentUserId : /*[[${userId}]]*/0
+		};
+	</script>
+</body>
+</html>
